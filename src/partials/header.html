@@ -12,7 +12,7 @@
         <li><a href="/system/" data-nav="system">The System</a></li>
         <li><a href="/templates/" data-nav="templates" data-track="templates">Templates</a></li>
         <li><a href="/venues/" data-nav="venues" data-track="venues">For Venues</a></li>
-        <li><a href="/merch/" data-nav="merch" data-track="merch">Merch</a></li>
+        {{#if MERCH_VISIBLE}}<li><a href="/merch/" data-nav="merch" data-track="merch">Merch</a></li>{{/if}}
         <li><a href="/newsletter/" data-nav="newsletter">Newsletter</a></li>
         <li class="nav-cta">{{> cta-button}}</li>
       </ul>

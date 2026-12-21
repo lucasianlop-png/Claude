@@ -1,5 +1,7 @@
 /subscribe   /newsletter/   301
-/shop        /merch/        301
+/shop        /templates/    301
 /bars        /venues/       301
-/products    /merch/        301
-/products/   /merch/        301
+/products    /templates/    301
+/products/   /templates/    301
+/merch       /             302
+/merch/      /             302

@@ -1,6 +1,6 @@
 <!--
 title: Off the Binder · Recipe systems for bars
-description: Every spec, prep and batch in one place your whole team can find mid-rush. I build your bar's recipe system, train your team and follow up. Lucas, bartender in Melbourne.
+description: Every spec, prep and batch in one place your whole team can find mid-rush. I build your bar's recipe system, train your team and follow up. Lucas, bartender in Australia.
 path: /
 nav: home
 -->
@@ -16,7 +16,7 @@ nav: home
         {{> cta-button}}
         <a class="text-link" href="#join">Or get the free newsletter →</a>
       </div>
-      <p class="proof"><img class="jigger-flip" src="/assets/img/fig/jigger.png" width="12" height="30" alt=""><span>Built by a working bartender in Melbourne</span></p>
+      <p class="proof"><img class="jigger-flip" src="/assets/img/fig/jigger.png" width="12" height="30" alt=""><span>Built by a working bartender in Australia</span></p>
     </div>
     <div class="hero-art">
       <img class="float f1" src="/assets/img/fig/cherry.png" width="48" height="60" alt="" style="top:-6%;right:4%;--r:-8deg">
@@ -36,17 +36,17 @@ nav: home
     </div>
     <div class="cards stack-m" data-stack>
       <article class="card reveal">
-        <img class="fig" src="/assets/img/fig/binder.png" width="56" height="56" alt="">
+        <img class="fig" src="/assets/img/fig/binder.png" width="56" height="56" alt="" loading="lazy">
         <h3>The sticky binder</h3>
         <p>Crossed-out specs and a syrup recipe from three menus ago.</p>
       </article>
       <article class="card reveal d1">
-        <img class="fig" src="/assets/img/fig/torn-sheet.png" width="56" height="56" alt="">
+        <img class="fig" src="/assets/img/fig/torn-sheet.png" width="56" height="56" alt="" loading="lazy">
         <h3>The group chat</h3>
         <p>The new spec, lost between a roster swap and someone's dinner.</p>
       </article>
       <article class="card reveal d2">
-        <img class="fig" src="/assets/img/fig/clock.png" width="56" height="56" alt="">
+        <img class="fig" src="/assets/img/fig/clock.png" width="56" height="56" alt="" loading="lazy">
         <h3>Same question, every shift</h3>
         <p>"What goes in the house spritz?" Again. Prep list on a scrap of paper.</p>
       </article>
@@ -91,9 +91,9 @@ nav: home
       <p><b>After</b> One system, on every phone.</p>
     </div>
     <ul class="benefits hide-m">
-      <li><img src="/assets/img/fig/recipe-card.png" width="40" height="32" alt=""><span><b>Specs, preps and batches</b> each in their own format.</span></li>
-      <li><img src="/assets/img/fig/tag.png" width="40" height="22" alt=""><span><b>Yield, shelf life and date</b> on every prep.</span></li>
-      <li><img src="/assets/img/fig/tablet.png" width="40" height="40" alt=""><span><b>Any drink in seconds</b> on the phone, mid-shift.</span></li>
+      <li><img src="/assets/img/fig/recipe-card.png" width="40" height="32" alt="" loading="lazy"><span><b>Specs, preps and batches</b> each in their own format.</span></li>
+      <li><img src="/assets/img/fig/tag.png" width="40" height="22" alt="" loading="lazy"><span><b>Yield, shelf life and date</b> on every prep.</span></li>
+      <li><img src="/assets/img/fig/tablet.png" width="40" height="40" alt="" loading="lazy"><span><b>Any drink in seconds</b> on the phone, mid-shift.</span></li>
     </ul>
   </div>
 </section>
@@ -147,19 +147,19 @@ nav: home
 <!-- 8. GUARANTEE · What if it goes wrong? -->
 <section class="guarantee-band">
   <div class="wrap guarantee">
-    <img src="/assets/img/fig/coaster.png" width="72" height="72" alt="">
+    <img src="/assets/img/fig/coaster.png" width="72" height="72" alt="" loading="lazy">
     <div><h2>14-day money-back <em>guarantee</em></h2><p>{{v:GARANTIA}}</p></div>
   </div>
 </section>
 {{/if}}
 
-<!-- 9. MERCH -->
-<section class="merch-band">
+<!-- 9. MERCH (hidden while MERCH_VISIBLE is empty in config.json) -->
+{{#if MERCH_VISIBLE}}<section class="merch-band">
   <div class="wrap merch-grid">
     <div class="merch-figs" aria-hidden="true">
-      <img src="/assets/img/fig/coupe.png" width="56" height="60" alt="">
-      <img src="/assets/img/fig/shaker.png" width="34" height="58" alt="">
-      <img src="/assets/img/fig/cherry.png" width="46" height="58" alt="">
+      <img src="/assets/img/fig/coupe.png" width="56" height="60" alt="" loading="lazy">
+      <img src="/assets/img/fig/shaker.png" width="34" height="58" alt="" loading="lazy">
+      <img src="/assets/img/fig/cherry.png" width="46" height="58" alt="" loading="lazy">
     </div>
     <div>
       <h2>Wear the <em>trade</em>.</h2>
@@ -168,6 +168,7 @@ nav: home
     <a class="btn btn-ghost" href="/merch/" data-track="merch">{{#if LINK_MERCH}}Shop merch{{else}}See what's coming{{/if}}</a>
   </div>
 </section>
+{{/if}}
 
 <!-- 10. ABOUT LUCAS -->
 <section class="section">
@@ -176,8 +177,8 @@ nav: home
     <div>
       <p class="eyebrow">Who made it</p>
       <h2>Made <em>behind</em> the bar.</h2>
-      <p class="lede">I'm a bartender in Melbourne. Every bar I've worked in kept its recipes in a binder, a group chat and someone's head, and paid for it on a busy night. So I built the system I wished we'd had.</p>
-      <p class="signoff">Lucas, bartender in Melbourne.</p>
+      <p class="lede">I'm a bartender in Australia. Every bar I've worked in kept its recipes in a binder, a group chat and someone's head, and paid for it on a busy night. So I built the system I wished we'd had.</p>
+      <p class="signoff">Lucas · Bartender in Australia</p>
     </div>
   </div>
 </section>
@@ -199,3 +200,6 @@ nav: home
 
 <!-- 12. FINAL CTA -->
 {{> cta-final}}
+
+<!-- Phone only: one tap to the page goal once the hero button is gone -->
+<div class="sticky-cta" data-sticky><a class="btn btn-primary" href="/venues/#quote" data-track="sticky-cta">Have it built for you</a></div>

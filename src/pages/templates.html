@@ -1,16 +1,16 @@
 <!--
 title: Templates
-description: Ready-made templates for bars: express menu designs and costing sheets. Download, edit, done.
+description: Ready-made templates for bars: cocktail menus in Canva, costing and prep spreadsheets, and a Notion recipe system on the way.
 path: /templates/
 nav: templates
 -->
 <section class="page-head">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">Templates{{#if LINK_TIENDA_PLANTILLAS}}{{else}} · Opening soon{{/if}}</p>
-      <h1>Ready-made, <em>bar-tested</em> templates.</h1>
-      <p class="lede">Express menu designs and costing sheets you can edit and use tonight. For when you need one job done, not a whole system.</p>
-      {{#if LINK_TIENDA_PLANTILLAS}}<p><a class="btn btn-primary" href="{{v:LINK_TIENDA_PLANTILLAS}}" rel="noopener" data-track="templates">Browse the shop ↗</a></p>{{/if}}
+      <p class="eyebrow">Templates</p>
+      <h1>Ready-made, <em class="nowrap">bar-tested</em> templates.</h1>
+      <p class="lede">Cocktail menus and bar spreadsheets you can edit and use tonight. For when you need one job done, not a whole system.</p>
+      {{#if LINK_TIENDA_PLANTILLAS}}<p><a class="btn btn-primary" href="{{v:LINK_TIENDA_PLANTILLAS}}" rel="noopener" data-track="templates">Browse the Etsy shop</a></p>{{/if}}
     </div>
     <div class="hero-art">
       <img class="float f1" src="/assets/img/fig/recipe-card.png" width="90" height="70" alt="" style="top:4%;right:10%;--r:-6deg">
@@ -20,30 +20,114 @@ nav: templates
   </div>
 </section>
 
-<!-- Product grid: filled from /data/products.js. While the list is empty, the "what's coming" cards show. -->
-<section class="section-tight" id="products" hidden>
+<section class="section-tight tpl-group">
   <div class="wrap">
-    <div class="product-grid" data-products></div>
-    <p class="muted small" style="margin-top:22px">Prices in AUD. You'll check out on Etsy or Payhip, not on this site.</p>
+    <div class="tpl-head"><h2>Cocktail menu templates</h2><p class="muted">Edit in Canva, swap in your drinks and prices, print or share.</p></div>
+    <div class="tpl-grid swipe-m" data-swipe>
+      <article class="tpl-card reveal">
+        <div class="cv cv-shot"><img src="/assets/img/tpl/back-bar.webp?v=3" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+        <div class="tpl-body">
+          <p class="tpl-claim">For cocktail bars</p>
+          <h3>Back Bar Cocktail Menu</h3>
+          <p class="tpl-desc">Vintage A4 cocktail menu with GST and surcharge lines.</p>
+          <div class="tpl-foot"><p class="tpl-price">AU$14</p><a class="btn btn-primary btn-sm" href="https://www.etsy.com/listing/4640766915" rel="noopener" data-track="etsy-4640766915">View on Etsy</a></div>
+        </div>
+      </article>
+      <article class="tpl-card reveal d1">
+        <div class="cv cv-shot"><img src="/assets/img/tpl/speakeasy.webp?v=3" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+        <div class="tpl-body">
+          <p class="tpl-claim">For late-night bars</p>
+          <h3>Speakeasy Deco Menu</h3>
+          <p class="tpl-desc">A black and gold Art Deco list for cocktails and spirits. A4.</p>
+          <div class="tpl-foot"><p class="tpl-price">AU$14</p><a class="btn btn-primary btn-sm" href="https://www.etsy.com/listing/4640807311" rel="noopener" data-track="etsy-4640807311">View on Etsy</a></div>
+        </div>
+      </article>
+      <article class="tpl-card reveal d2">
+        <div class="cv cv-shot"><img src="/assets/img/tpl/linocut.webp?v=3" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+        <div class="tpl-body">
+          <p class="tpl-claim">For pubs and bistros</p>
+          <h3>Linocut Pub Menu</h3>
+          <p class="tpl-desc">Beer, wine and cocktails on one linocut-style A4 page.</p>
+          <div class="tpl-foot"><p class="tpl-price">AU$14</p><a class="btn btn-primary btn-sm" href="https://www.etsy.com/listing/4640766405" rel="noopener" data-track="etsy-4640766405">View on Etsy</a></div>
+        </div>
+      </article>
+      <article class="tpl-card reveal d3">
+        <div class="cv cv-shot"><img src="/assets/img/tpl/spec-book.webp?v=3" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+        <div class="tpl-body">
+          <p class="tpl-claim">For staff training</p>
+          <h3>Bar Spec Book</h3>
+          <p class="tpl-desc">Spec cards your team can learn from. A5 shape, edit in Canva.</p>
+          <div class="tpl-foot"><p class="tpl-price">AU$14</p><a class="btn btn-primary btn-sm" href="https://www.etsy.com/listing/4640807739" rel="noopener" data-track="etsy-4640807739">View on Etsy</a></div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="section-tight" id="coming-soon">
+<section class="section-tight tpl-group">
   <div class="wrap">
-    <div class="coming">
-      <article class="card reveal">
-        <img class="fig" src="/assets/img/fig/torn-sheet.png" width="56" height="56" alt="">
-        <h3>Express menu designs</h3>
-        <p>Good-looking cocktail menus in the Back Bar style. Swap in your drinks and prices, print or share.</p>
+    <div class="tpl-head"><h2>Bar spreadsheets</h2><p class="muted">Google Sheets and Excel. Type in your numbers and the sheet does the maths.</p></div>
+    <div class="tpl-grid swipe-m" data-swipe>
+      <article class="tpl-card reveal">
+        <div class="cv cv-shot"><img src="/assets/img/tpl/costing.webp?v=3" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+        <div class="tpl-body">
+          <p class="tpl-claim">For menu pricing</p>
+          <h3>Cocktail Costing Calculator</h3>
+          <p class="tpl-desc">Pour cost and menu price for every drink on your list.</p>
+          <div class="tpl-foot"><p class="tpl-price">AU$19</p><a class="btn btn-primary btn-sm" href="https://www.etsy.com/listing/4640762095" rel="noopener" data-track="etsy-4640762095">View on Etsy</a></div>
+        </div>
       </article>
-      <article class="card reveal d1">
-        <img class="fig" src="/assets/img/fig/jigger.png" width="56" height="56" alt="">
-        <h3>Costing sheets</h3>
-        <p>Pour cost per drink and per batch, worked out for you. Type in your bottle prices and the sheet does the maths.</p>
+      <article class="tpl-card reveal d1">
+        <div class="cv cv-shot"><img src="/assets/img/tpl/batch.webp?v=3" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+        <div class="tpl-body">
+          <p class="tpl-claim">For pre-batching</p>
+          <h3>Batch Cocktail Calculator</h3>
+          <p class="tpl-desc">Scale any spec to a batch, with printable labels.</p>
+          <div class="tpl-foot"><p class="tpl-price">AU$15</p><a class="btn btn-primary btn-sm" href="https://www.etsy.com/listing/4640762853" rel="noopener" data-track="etsy-4640762853">View on Etsy</a></div>
+        </div>
+      </article>
+      <article class="tpl-card reveal d2">
+        <div class="cv cv-shot"><img src="/assets/img/tpl/prep.webp?v=3" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+        <div class="tpl-body">
+          <p class="tpl-claim">For opening prep</p>
+          <h3>Bar Prep List</h3>
+          <p class="tpl-desc">A daily par sheet for juices, syrups and garnish.</p>
+          <div class="tpl-foot"><p class="tpl-price">AU$15</p><a class="btn btn-primary btn-sm" href="https://www.etsy.com/listing/4640755738" rel="noopener" data-track="etsy-4640755738">View on Etsy</a></div>
+        </div>
+      </article>
+      <article class="tpl-card reveal d3">
+        <div class="cv cv-shot"><img src="/assets/img/tpl/inventory.webp?v=3" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+        <div class="tpl-body">
+          <p class="tpl-claim">For stocktake</p>
+          <h3>Bar Inventory Spreadsheet</h3>
+          <p class="tpl-desc">Counts, par levels, usage and variance in one sheet.</p>
+          <div class="tpl-foot"><p class="tpl-price">AU$19</p><a class="btn btn-primary btn-sm" href="https://www.etsy.com/listing/4640756298" rel="noopener" data-track="etsy-4640756298">View on Etsy</a></div>
+        </div>
       </article>
     </div>
-    <p class="plans-more">Want the whole recipe system instead? <a class="text-link" href="/system/">See {{v:PRODUCT_NAME}} →</a></p>
+  </div>
+</section>
+
+<section class="section-tight tpl-group">
+  <div class="wrap">
+    <div class="tpl-head"><h2>Bar Bible + Recipe Master</h2><p class="muted">For bars already on Notion.</p></div>
+    <div class="tpl-grid">
+      <article class="tpl-card tpl-card-soon reveal">
+        <div class="cv cv-verde" aria-hidden="true"><img class="cv-ill" src="/assets/img/ill/binder-800.webp" alt="" width="800" height="800" loading="lazy"></div>
+        <div class="tpl-body">
+          <p class="tpl-claim">For Notion users</p>
+          <h3>Bar Bible + Recipe Master</h3>
+          <p class="tpl-desc">Specs, preps and batches in one Notion workspace.</p>
+          <div class="tpl-foot"><p class="tpl-price tpl-soon">Coming soon</p></div>
+        </div>
+      </article>
+    </div>
+    <p class="muted small" style="margin-top:28px">Prices in AUD. You'll check out on Etsy, not on this site.</p>
+    <p class="plans-more left">Want the whole recipe system built for you? <a class="text-link" href="/system/">See {{v:PRODUCT_NAME}} →</a></p>
   </div>
 </section>
 
 {{> cta-final}}
+
+<!-- Phone only: one tap to the page goal once the hero button is gone -->
+{{#if LINK_TIENDA_PLANTILLAS}}<div class="sticky-cta" data-sticky><a class="btn btn-primary" href="{{v:LINK_TIENDA_PLANTILLAS}}" rel="noopener" data-track="sticky-etsy">Browse the Etsy shop</a></div>{{/if}}

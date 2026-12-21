@@ -728,14 +728,188 @@ body { overflow-x: clip; }
 .enquiry-fallback { margin: 10px 0 0; font-size: 13px; color: var(--humo); }
 .enquiry-fallback a { color: var(--verde-botella); font-weight: 700; text-decoration-color: var(--bronce); text-underline-offset: 3px; }
 
-/* ===================== Round 6: phone scroll and form fixes ===================== */
+/* Final call to action: less empty space, title in two lines like the logo,
+   and the beehiiv form lined up with the text. The form sits in an iframe whose
+   own box has 18px of padding in the same green, so it is pulled out by 18px. */
+.cta-final { padding: clamp(48px, 6vw, 88px) 0; }
+.cta-final-title { line-height: 1.05; }
+.cta-final .subscribe-embed { overflow: visible; min-height: 0; max-width: 560px; }
+.cta-final .subscribe-embed iframe { margin-left: -18px; margin-right: -18px; width: calc(100% + 36px) !important; max-width: calc(100% + 36px) !important; }
+.cta-final .subscribe-embed .subscribe-fallback { margin-top: 0; }
+/* Templates page: one grid per group (menus, spreadsheets, Notion) */
+.tpl-group + .tpl-group { padding-top: 0; }
+.tpl-head { margin-bottom: 22px; }
+.tpl-head h2 { margin: 0 0 4px; }
+.tpl-head p { margin: 0; }
+.tpl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 22px); }
+.tpl-grid .product img { aspect-ratio: 5 / 4; width: 100%; height: auto; }
+.tpl-grid .product-body h3 { font-size: 23px; }
+.tpl-grid .product-price { margin: 0; }
+.tpl-grid .product-body p { margin: 0; }
+.tpl-grid-one { grid-template-columns: minmax(0, 520px); }
+.tpl-soon .eyebrow { margin: 10px 0 4px; }
+@media (max-width: 1080px) { .tpl-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .tpl-grid { grid-template-columns: 1fr; } }
+
+/* One type scale for every page head (16-dic): the same H1, line height,
+   spacing and intro text as the home, System and Venues heroes. */
+.page-head h1, .h1-hero { font-size: clamp(38px, 4.7vw, 64px); line-height: 1.04; margin: 0 0 20px; }
+.page-head { padding-top: clamp(40px, 6vw, 80px); }
+.page-head .split { grid-template-columns: 1.15fr 1fr; }
+.hero .lede, .page-head .lede { font-size: clamp(18px, 1.6vw, 20px); max-width: 31em; margin: 0 0 28px; }
+.hero .eyebrow, .page-head .eyebrow { margin-bottom: 14px; }
+@media (max-width: 860px) { .page-head .split { grid-template-columns: 1fr; } }
+.nowrap { white-space: nowrap; }
+
+/* ---------- Templates cards v2 (16-dic): own covers, equal heights ---------- */
+.tpl-grid { align-items: stretch; }
+.tpl-card { background: var(--superficie); border: 1px solid var(--lino); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); height: 100%; }
+.tpl-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.tpl-claim { font: 700 11px/1.2 var(--font-text); letter-spacing: .16em; text-transform: uppercase; color: var(--bronce-texto); margin: 0 0 8px; }
+.tpl-card h3 { font-size: clamp(24px, 2vw, 27px); line-height: 1.05; margin: 0 0 8px; }
+.tpl-desc { font-size: 15px; line-height: 1.5; color: var(--humo); margin: 0 0 18px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3em; }
+.tpl-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--lino); }
+.tpl-price { font-family: var(--font-spec); font-size: 15px; color: var(--verde-botella); margin: 0; }
+.tpl-price.tpl-soon { font-family: var(--font-text); font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--bronce-texto); }
+.btn-sm { font-size: 14px; padding: 9px 16px; height: 40px; }
+
+/* Covers: drawn in the site's own style, no photos */
+.cv { position: relative; aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center; background: var(--verde-botella); }
+.cv::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(243, 234, 219, .28); border-radius: 8px; pointer-events: none; }
+.cv-verde { background: var(--verde-botella); }
+.cv-tinta { background: var(--tinta); }
+.cv-vermut { background: var(--vermut); }
+.cv-bronce { background: var(--bronce); }
+.cv-papel { background: var(--lino); }
+.cv-salvia { background: var(--salvia); }
+.cv-limon { background: var(--limon); }
+.cv-papel::after, .cv-salvia::after, .cv-limon::after, .cv-bronce::after { border-color: rgba(31, 61, 49, .25); }
+.cv-fig { position: absolute; right: 16px; bottom: 14px; width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.cv-ill { width: 78%; height: auto; border-radius: 8px; }
+.cv-sheet { background: var(--papel-crema); color: var(--tinta); border-radius: 3px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.55); }
+.cv-menu { width: 50%; padding: 14px 14px 12px; transform: rotate(-3deg); text-align: center; }
+.cv-kicker { font: 700 7px/1 var(--font-text); letter-spacing: .2em; text-transform: uppercase; color: var(--bronce-texto); margin: 0 0 4px; }
+.cv-title { font-family: var(--font-title); font-size: 20px; line-height: 1; margin: 0 0 8px; color: var(--verde-botella); }
+.cv-menu ul { list-style: none; margin: 0; padding: 6px 0 0; border-top: 1px solid var(--lino); }
+.cv-menu li { display: flex; align-items: baseline; gap: 4px; font: 400 9px/1.9 var(--font-text); text-align: left; }
+.cv-menu li i { flex: 1; border-bottom: 1px dotted var(--humo); transform: translateY(-2px); }
+.cv-menu li b { font-family: var(--font-spec); font-weight: 400; }
+.cv-deco { background: #151311; color: var(--papel-crema); border: 1px solid var(--bronce); outline: 1px solid var(--bronce); outline-offset: -5px; }
+.cv-deco .cv-title { color: var(--bronce); letter-spacing: .04em; }
+.cv-deco ul { border-top-color: var(--bronce); }
+.cv-deco li i { border-bottom-color: var(--bronce); }
+.cv-card { position: relative; width: 52%; padding: 14px; transform: rotate(2deg); text-align: left; z-index: 1; }
+.cv-card-back { position: absolute; width: 52%; height: 58%; transform: rotate(-6deg) translate(-12px, -6px); background: var(--superficie); }
+.cv-card pre { font: 400 9px/1.8 var(--font-spec); margin: 0 0 6px; white-space: pre; }
+.cv-meta { font: 400 8px/1 var(--font-text); color: var(--humo); margin: 0; }
+.cv-grid { width: 76%; padding: 0 0 6px; transform: rotate(-2deg); overflow: hidden; }
+.cv-bar { background: var(--verde-botella); color: var(--papel-crema); font-family: var(--font-title); font-size: 15px; margin: 0 0 4px; padding: 7px 10px 6px; }
+.cv-row { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 4px; padding: 2px 10px; font: 400 8.5px/1.6 var(--font-spec); border-bottom: 1px solid var(--lino); }
+.cv-row span:not(:first-child) { text-align: right; }
+.cv-head { font: 700 7px/1.8 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--bronce-texto); }
+@media (max-width: 560px) {
+  .cv-title { font-size: 24px; }
+  .cv-menu li, .cv-card pre { font-size: 11px; }
+  .cv-row { font-size: 10.5px; }
+  .cv-bar { font-size: 18px; }
+}
+.tpl-card h3 { font-size: 22px; text-wrap: nowrap; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-grid { padding-bottom: 10px; }
+.tpl-card-soon .cv { background: var(--papel-crema); }
+.tpl-card-soon .cv::after { border-color: rgba(31, 61, 49, .2); }
+.tpl-card-soon .cv-ill { width: 70%; border-radius: 0; }
+@media (max-width: 560px) { .tpl-card h3 { font-size: 26px; } }
+.cv-deco .cv-title { font-size: 17px; }
+/* Templates on phones: each group swipes sideways, the next card peeks in */
+@media (max-width: 860px) {
+  .tpl-grid.swipe-m { display: flex; }
+  .tpl-grid.swipe-m > * { flex: 0 0 76%; scroll-snap-align: start; height: auto; }
+}
+@media (min-width: 561px) and (max-width: 860px) { .tpl-grid.swipe-m > * { flex-basis: 46%; } }
+@media (max-width: 560px) {
+  .tpl-card h3 { font-size: 21px; }
+  .cv-title { font-size: 20px; }
+  .cv-deco .cv-title { font-size: 17px; }
+  .cv-menu li, .cv-card pre { font-size: 9px; }
+  .cv-row { font-size: 8.5px; }
+  .cv-bar { font-size: 15px; }
+}
+
+/* Templates covers v3 (16-dic): lifestyle bar backgrounds behind our own mockups */
+.cv-photo { background: var(--tinta) var(--bg) center / cover no-repeat; }
+.cv-photo::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(18,16,14,.05) 0%, rgba(18,16,14,.45) 100%); pointer-events: none; }
+.cv-photo > .cv-sheet { position: relative; z-index: 1; box-shadow: 0 18px 32px -12px rgba(0,0,0,.75), 0 2px 6px rgba(0,0,0,.35); }
+.cv-photo > .cv-card-back { position: absolute; }
+.cv-photo .cv-fig { display: none; }
+.cv-photo::after { border-color: rgba(243, 234, 219, .22); z-index: 2; }
+/* Descenders (g, y, p) no longer clipped in one-line titles */
+.tpl-card h3 { line-height: 1.22; padding-bottom: .06em; }
+
+/* Templates covers v4 (16-dic): photorealistic bar scenes with the real template in shot */
+.cv-shot { background: var(--tinta); }
+.cv-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cv-shot::after { border-color: rgba(243, 234, 219, .18); z-index: 1; }
+
+/* 16-dic: no inner hairline frame on template covers */
+.cv::after { display: none; }
+
+/* ── Ads-ready pass (17-dic-2026): touch targets, shorter phone heroes, sticky CTA ── */
+/* Sticky CTA: clear of the iPhone home bar */
+.sticky-cta { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+.sticky-cta .btn { min-height: 52px; background: var(--bronce); color: var(--tinta); border: 1px solid rgba(28, 26, 23, .25); }
+
+@media (max-width: 860px) {
+  /* Touch targets: every tap area at least 44px tall, with no change to how the text sits */
+  .text-link, .subscribe-fallback a, .enquiry-fallback a, .cta-final-alt a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .demo-tabs button { min-height: 44px; padding-inline: 16px; }
+  .btn-sm { height: 44px; }
+  .footer-grid li { margin-bottom: 0; }
+  .footer-grid li a { display: inline-block; padding-block: 11px; }
+  .footer-base a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
+
+  /* Spec card: method, glass and garnish side by side instead of a tall column */
+  .ficha-meta { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: 1fr; column-gap: 12px; }
+}
+
+/* Footer on phones: the two link lists side by side, so the page ends sooner */
+@media (max-width: 760px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 28px; }
+  .footer-grid > :first-child { grid-column: 1 / -1; }
+  .footer-grid h2 { margin-bottom: 2px; }
+  .page-head .btn { width: 100%; justify-content: center; }
+}
+
+/* Phone heroes: smaller art so the headline and the button land in the first screen */
+@media (max-width: 560px) {
+  .page-head .hero-art:not(.venue-art) { max-width: 250px; }
+  .hero-art .ill { max-height: 36vh; width: auto; margin-inline: auto; display: block; }
+}
+
+/* For Venues and Newsletter on phones: the page leads with the offer and the button; the binder art follows */
+@media (max-width: 860px) {
+  .hero-art.venue-art, .hero-art.art-after-m { order: 0; margin-top: 8px; }
+}
+
+/* Prep card (17-dic): air between the photo and the three stat boxes; boxes locked to equal thirds, same radius as the thumb */
+.ficha-head { margin-bottom: 20px; }
+.ficha-head .thumb { border-radius: 8px; border: 1px solid var(--lino); }
+.ficha-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
+.ficha-stats div { padding: 10px 12px; }
+
+/* Templates (17-dic): cross-sell line sits on the same left edge as the grid and the price note */
+.plans-more.left { text-align: left; margin-top: 10px; }
+
+/* For Venues, "What you get" (17-dic): serif item titles like the rest of the site, even rhythm, shorter lines, art aligned to the text block */
+.get-split { align-items: center; }
+.get-split .get-list { gap: 0; margin-top: 28px; }
+.get-split .get-list > div { padding: 16px 0 18px; }
+.get-split .get-list > div:last-child { border-bottom: 1px solid var(--bronce); }
+.get-split .get-list h3 { font-family: var(--font-title); font-weight: 400; font-size: clamp(24px, 2.2vw, 28px); line-height: 1.1; margin: 0 0 6px; }
+.get-split .get-list p { max-width: 34em; color: var(--humo); }
+
 /* Phones: no elastic stretch past the ends of the page (the blank band under the footer) or sideways.
    Touch screens only, so the trackpad swipe-back on laptops keeps working. */
 @media (hover: none) and (pointer: coarse) {
   html, body { overscroll-behavior: none; }
 }
-
-/* The beehiiv form brings 18px of its own padding. On green sections its box is the same green as
-   the background, so pull it out to line the field up with the text and the button above it. */
-.on-green .subscribe-embed { margin-inline: -18px; max-width: min(596px, calc(100% + 36px)); }
-.on-green .subscribe-embed .subscribe-fallback { margin-inline: 18px; }

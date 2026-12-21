@@ -5,7 +5,7 @@
         <a class="footer-logo" href="/" aria-label="Off the Binder, home">
           <img src="/assets/img/logo/logo-h-dark-440.webp" srcset="/assets/img/logo/logo-h-dark-440.webp 440w, /assets/img/logo/logo-h-dark-880.webp 880w" sizes="230px" width="230" height="49" alt="Off the Binder. Bar systems, recipes.">
         </a>
-        <p class="footer-tag">Recipe systems for bars. Lucas, bartender in Melbourne.</p>
+        <p class="footer-tag">Recipe systems for bars.<br>Lucas, bartender in Australia.</p>
       </div>
       <div>
         <h2>Off the Binder</h2>
@@ -13,7 +13,7 @@
           <li><a href="/system/">The System</a></li>
           <li><a href="/templates/">Templates</a></li>
           <li><a href="/venues/">For Venues</a></li>
-          <li><a href="/merch/">Merch</a></li>
+          {{#if MERCH_VISIBLE}}<li><a href="/merch/">Merch</a></li>{{/if}}
           <li><a href="/newsletter/">Newsletter</a></li>
           <li><a href="/about/">About</a></li>
         </ul>
@@ -21,7 +21,7 @@
       <div>
         <h2>Get in touch</h2>
         <ul>
-          <li><a href="mailto:hello@offthebinder.com">hello@offthebinder.com</a></li>
+          <li><a href="mailto:hello@offthebinder.com">hello@<wbr>offthebinder.com</a></li>
           <li><a href="https://www.instagram.com/offthebinder" rel="me noopener">Instagram</a></li>
           <li><a href="https://www.tiktok.com/@offthebinder" rel="me noopener">TikTok</a></li>
           <li><a href="https://www.pinterest.com/offthebinder" rel="me noopener">Pinterest</a></li>

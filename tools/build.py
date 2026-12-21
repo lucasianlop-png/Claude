@@ -20,6 +20,7 @@ Template features (pages and partials):
   {{v:NAME}}                 value from src/config.json; empty -> visible [NAME] placeholder
   {{#if flag}}A{{else}}B{{/if}}   flags: waitlist, on_sale, any config key that is non-empty,
                              or a name listed in the page's own "flags:" meta line
+  "requires: FLAG" meta line  the page is only built while that flag is on
 """
 import json
 import pathlib
@@ -127,6 +128,9 @@ def main():
     urls = []
     for page in sorted((SRC / "pages").glob("*.html")):
         meta, body = parse(page.read_text())
+        if meta.get("requires") and not flags.get(meta["requires"], False):
+            print("skipped", page.name, "(" + meta["requires"] + " is off)")
+            continue
         path = meta.get("path", "/")
         nav = meta.get("nav", "")
         h = header

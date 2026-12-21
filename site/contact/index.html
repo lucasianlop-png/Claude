@@ -26,7 +26,12 @@
 <link rel="preload" href="/assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
+<!-- Ad attribution: keep the UTM tags of the landing page for this visit, so the quote form and the newsletter sign-up know where people came from. -->
+<script>(function(){var K=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];try{var q=new URLSearchParams(location.search),o={},f=0;K.forEach(function(k){var v=q.get(k);if(v){o[k]=v.slice(0,120);f=1;}});if(f){o.landing=location.pathname;sessionStorage.setItem('otb_utm',JSON.stringify(o));}}catch(e){}window.otbUtm=function(){try{var o=JSON.parse(sessionStorage.getItem('otb_utm')||'{}'),s=new URLSearchParams();Object.keys(o).forEach(function(k){s.set(k,o[k]);});return s.toString();}catch(e){return '';}};})()</script>
+<!-- beehiiv attribution tracking script goes here (beehiiv > Subscribe forms > the form > Get embed code > Attribution tracking). It carries the UTM tags into each subscriber's profile. Empty until it's pasted in. -->
 <script src="/js/site.js" defer></script>
+<!-- Microsoft Clarity (heatmaps). Off while CLARITY_ID is empty in config.json. Only runs on the live domain, never on previews. -->
+<script>if (/(^|\.)offthebinder\.com$/.test(location.hostname)) { (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "ztppoah4ou"); }</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -44,7 +49,7 @@
         <li><a href="/system/" data-nav="system">The System</a></li>
         <li><a href="/templates/" data-nav="templates" data-track="templates">Templates</a></li>
         <li><a href="/venues/" data-nav="venues" data-track="venues">For Venues</a></li>
-        <li><a href="/merch/" data-nav="merch" data-track="merch">Merch</a></li>
+        
         <li><a href="/newsletter/" data-nav="newsletter">Newsletter</a></li>
         <li class="nav-cta"><a class="btn btn-primary" href="/venues/#quote" data-track="cta-primary">Have it built for you</a></li>
       </ul>
@@ -84,7 +89,7 @@
   <div class="wrap cta-final-grid">
     <div>
       <p class="eyebrow">Ready when you are</p>
-      <h2>Get your recipes <em>off</em> the binder.</h2>
+      <h2 class="cta-final-title">Get your recipes<br><em>Off</em> the Binder</h2>
       <p class="lede">Tell me about your bar and I'll build the system around your menu and your team.</p>
       <p><a class="btn btn-primary" href="/venues/#quote" data-track="cta-primary">Have it built for you</a></p>
     </div>
@@ -94,7 +99,7 @@
       <div class="subscribe-embed">
   <!-- beehiiv subscribe form: official embed code from the form builder. One per page. -->
   <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="030e8214-39f6-4728-b450-b22e29c22f5b"></script>
-  <p class="subscribe-fallback">Form not loading? <a href="https://offthebinder.beehiiv.com/subscribe" target="_blank" rel="noopener">Join on beehiiv<span class="sr-only"> (opens in a new tab)</span></a>. Free, every Tuesday. Unsubscribe any time.</p>
+  <p class="subscribe-fallback">Form not loading? <a href="https://offthebinder.beehiiv.com/subscribe" data-utm-pass target="_blank" rel="noopener">Join on beehiiv<span class="sr-only"> (opens in a new tab)</span></a>. Free, every week. Unsubscribe any time.</p>
 </div>
       
     </div>
@@ -108,7 +113,7 @@
         <a class="footer-logo" href="/" aria-label="Off the Binder, home">
           <img src="/assets/img/logo/logo-h-dark-440.webp" srcset="/assets/img/logo/logo-h-dark-440.webp 440w, /assets/img/logo/logo-h-dark-880.webp 880w" sizes="230px" width="230" height="49" alt="Off the Binder. Bar systems, recipes.">
         </a>
-        <p class="footer-tag">Recipe systems for bars. Lucas, bartender in Melbourne.</p>
+        <p class="footer-tag">Recipe systems for bars.<br>Lucas, bartender in Australia.</p>
       </div>
       <div>
         <h2>Off the Binder</h2>
@@ -116,7 +121,7 @@
           <li><a href="/system/">The System</a></li>
           <li><a href="/templates/">Templates</a></li>
           <li><a href="/venues/">For Venues</a></li>
-          <li><a href="/merch/">Merch</a></li>
+          
           <li><a href="/newsletter/">Newsletter</a></li>
           <li><a href="/about/">About</a></li>
         </ul>
@@ -124,7 +129,7 @@
       <div>
         <h2>Get in touch</h2>
         <ul>
-          <li><a href="mailto:hello@offthebinder.com">hello@offthebinder.com</a></li>
+          <li><a href="mailto:hello@offthebinder.com">hello@<wbr>offthebinder.com</a></li>
           <li><a href="https://www.instagram.com/offthebinder" rel="me noopener" target="_blank">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
           <li><a href="https://www.tiktok.com/@offthebinder" rel="me noopener" target="_blank">TikTok<span class="sr-only"> (opens in a new tab)</span></a></li>
           <li><a href="https://www.pinterest.com/offthebinder" rel="me noopener" target="_blank">Pinterest<span class="sr-only"> (opens in a new tab)</span></a></li>

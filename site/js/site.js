@@ -64,7 +64,9 @@
     onScroll();
   }
 
-  // Demo spec card: quantities roll to the new batch size, in a 9-character column
+  // Demo spec card: quantities roll to the new batch size, in a 9-character column.
+  // Every block in this file shares one scope, so helper names say which block they belong to:
+  // a second `var paint` further down once replaced this one and the numbers stopped changing.
   var demo = document.querySelector('[data-demo]');
   if (demo) {
     var base = [[60, 'White Rum'], [30, 'Lime Juice'], [20, 'Sugar Syrup 1:1']];
@@ -74,7 +76,7 @@
       var q = ml >= 1000 ? (Math.round(ml / 100) / 10) + 'L' : Math.round(ml) + 'ml';
       return (q + '         ').slice(0, 9);
     };
-    var paint = function (n) {
+    var paintSpec = function (n) {
       pre.textContent = base.map(function (r) { return fmt(r[0] * n) + r[1]; }).join('\n');
     };
     demo.querySelectorAll('[data-serves]').forEach(function (btn) {
@@ -83,13 +85,13 @@
         demo.querySelectorAll('[data-serves]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
         current = to;
         if (raf) cancelAnimationFrame(raf);
-        if (reduce || !window.requestAnimationFrame) { paint(to); return; }
+        if (reduce || !window.requestAnimationFrame) { paintSpec(to); return; }
         var t0 = null, dur = 650;
         var step = function (t) {
           if (t0 === null) t0 = t;
           var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-          paint(from + (to - from) * e);
-          if (k < 1) raf = requestAnimationFrame(step); else paint(to);
+          paintSpec(from + (to - from) * e);
+          if (k < 1) raf = requestAnimationFrame(step); else paintSpec(to);
         };
         raf = requestAnimationFrame(step);
       });
@@ -270,5 +272,37 @@
     var soon = document.getElementById('coming-soon');
     if (section) section.hidden = false;
     if (soon) soon.hidden = true;
+  }
+  // Ad attribution: links marked data-utm-pass carry this visit's UTM tags (set in the head)
+  var utm = window.otbUtm ? window.otbUtm() : '';
+  if (utm) {
+    document.querySelectorAll('a[data-utm-pass]').forEach(function (a) {
+      a.href += (a.href.indexOf('?') === -1 ? '?' : '&') + utm;
+    });
+  }
+
+  // Clarity: name the clicks that matter (only runs where Clarity is loaded, the live site)
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-track]');
+    if (t && typeof window.clarity === 'function') window.clarity('event', 'click-' + t.getAttribute('data-track'));
+  });
+
+  // Sticky CTA (phones): shows once the hero button has scrolled away, hides near the page's own form
+  var sticky = document.querySelector('[data-sticky]');
+  if (sticky && 'IntersectionObserver' in window) {
+    var heroBtn = document.querySelector('[data-hero-cta], .page-head .btn, .hero .btn');
+    var stops = [].slice.call(document.querySelectorAll('.cta-final, #subscribe, .site-footer'));
+    var past = !heroBtn, near = 0;
+    var paintSticky = function () { sticky.classList.toggle('is-on', past && near === 0); };
+    if (heroBtn) new IntersectionObserver(function (es) {
+      es.forEach(function (e) { past = !e.isIntersecting && e.boundingClientRect.top < 0; });
+      paintSticky();
+    }).observe(heroBtn);
+    var seen = new Set();
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      near = seen.size; paintSticky();
+    });
+    stops.forEach(function (s) { so.observe(s); });
   }
 })();
