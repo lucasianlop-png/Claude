@@ -21,8 +21,15 @@ Template features (pages and partials):
   {{#if flag}}A{{else}}B{{/if}}   flags: waitlist, on_sale, any config key that is non-empty,
                              or a name listed in the page's own "flags:" meta line
   "requires: FLAG" meta line  the page is only built while that flag is on
-  {{editions}}               the list of past newsletter editions from src/editions.json
+  {{editions}}               the list of newsletter editions that have a page (see below)
   {{editions:count}}         how many there are; {{editions:since}} month and year of the first one
+
+Newsletter editions: each file in src/editions/ becomes a page at /newsletter/<slug>/, wrapped in
+src/layouts/edition.html, and a row in the list on /newsletter/. To add one, copy the latest file,
+change the meta block (title, title_html, summary, date, slug, seo_title, description, image,
+image_alt, caption) and the body, put the picture in site/assets/img/editions/ as <image>-1600.webp,
+<image>-1200.webp, <image>-800.webp and <image>-og.jpg (1200 x 630), then run the build. {{figure}} in the body places
+the picture. Spec cards stay in the email only.
 """
 import json
 import pathlib
@@ -51,21 +58,33 @@ def load_config():
 MONTHS = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November", "December"]
 EDITIONS_SHOWN = 3  # the rest sit under "earlier editions", so the section fits one phone screen
+WORDS_PER_MINUTE = 200
+
+
+def nice_date(iso, short=False):
+    year, month, day = (int(x) for x in iso.split("-"))
+    name = MONTHS[month - 1]
+    return f"{day} {name[:3] if short else name} {year}"
 
 
 def load_editions():
-    items = json.loads((SRC / "editions.json").read_text())["editions"]
+    """One file per edition in src/editions/, newest first."""
+    items = []
+    for f in (SRC / "editions").glob("*.html"):
+        e, body = parse(f.read_text())
+        e["body"] = body
+        e["url"] = f"/newsletter/{e['slug']}/"
+        words = len(re.sub(r"<[^>]+>|\{\{[^}]+\}\}", " ", body).split())
+        e["minutes"] = str(max(1, round(words / WORDS_PER_MINUTE)))
+        items.append(e)
     return sorted(items, key=lambda e: e["date"], reverse=True)
 
 
 def edition_item(e):
-    year, month, day = (int(x) for x in e["date"].split("-"))
-    title = escape(e["title"], quote=False)
-    if e.get("url", "").strip():  # only posts with a public page get a link
-        title = f'<a href="{escape(e["url"].strip())}">{title}</a>'
     return (f'      <li>\n'
-            f'        <time datetime="{e["date"]}">{day} {MONTHS[month - 1][:3]} {year}</time>\n'
-            f'        <div><h3>{title}</h3><p>{escape(e["summary"], quote=False)}</p></div>\n'
+            f'        <time datetime="{e["date"]}">{nice_date(e["date"], short=True)}</time>\n'
+            f'        <div><h3><a href="{e["url"]}">{escape(e["title"], quote=False)}</a></h3>'
+            f'<p>{escape(e["summary"], quote=False)}</p></div>\n'
             f'      </li>')
 
 
@@ -82,6 +101,71 @@ def editions_html(items):
     return "\n".join(out)
 
 
+def edition_figure(e):
+    img = f'/assets/img/editions/{e["image"]}'
+    return (f'<figure class="edition-figure">\n'
+            f'  <img src="{img}-800.webp" srcset="{img}-800.webp 800w, {img}-1200.webp 1200w, {img}-1600.webp 1600w" '
+            f'sizes="(max-width: 760px) 100vw, 680px" width="1600" height="893" '
+            f'alt="{escape(e["image_alt"])}" loading="lazy" decoding="async">\n'
+            f'  <figcaption>{escape(e["caption"], quote=False)}</figcaption>\n'
+            f'</figure>')
+
+
+def edition_nav(newer, older):
+    """Next (newer) and earlier (older) edition, so a reader can keep going."""
+    cells = []
+    if newer:
+        cells.append(f'<a class="edition-nav-next" href="{newer["url"]}"><span>Next edition</span>'
+                     f'<b>{escape(newer["title"], quote=False)}</b></a>')
+    if older:
+        cells.append(f'<a class="edition-nav-prev" href="{older["url"]}"><span>Earlier edition</span>'
+                     f'<b>{escape(older["title"], quote=False)}</b></a>')
+    return "\n      ".join(cells)
+
+
+def edition_schema(e):
+    """Article data for search engines, built from the same meta block as the page."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": e["title"],
+        "description": e["description"],
+        "datePublished": e["date"],
+        "image": f'{SITE_URL}/assets/img/editions/{e["image"]}-og.jpg',
+        "mainEntityOfPage": SITE_URL + e["url"],
+        "author": {"@type": "Person", "name": "Lucas", "url": SITE_URL + "/about/"},
+        "publisher": {"@type": "Organization", "name": "Off the Binder", "url": SITE_URL + "/"},
+    }
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
+
+def edition_page(e, newer, older):
+    """Returns (meta, body) for one edition, in the same shape as a file from src/pages/."""
+    body = (SRC / "layouts" / "edition.html").read_text()
+    values = {
+        "title_html": e.get("title_html") or escape(e["title"], quote=False),
+        "summary": escape(e["summary"], quote=False),
+        "date": e["date"],
+        "date_short": nice_date(e["date"], short=True),
+        "minutes": e["minutes"],
+        "nav": edition_nav(newer, older),
+        "body": e["body"].replace("{{figure}}", edition_figure(e)),
+    }
+    for key, val in values.items():
+        body = body.replace("{{e:" + key + "}}", val)
+    seo = e.get("seo_title") or e["title"]
+    meta = {
+        "full_title": seo + " · Off the Binder" if len(seo) + 17 <= 62 else seo,
+        "description": escape(e["description"]),
+        "path": e["url"],
+        "nav": "newsletter",
+        "og_type": "article",
+        "og_image": f'{SITE_URL}/assets/img/editions/{e["image"]}-og.jpg',
+        "head_extra": "\n" + edition_schema(e),
+    }
+    return meta, body
+
+
 def render(text, cfg, flags):
     text = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}",
                   lambda m: render((SRC / "partials" / f"{m.group(1)}.html").read_text().strip("\n"), cfg, flags),
@@ -89,10 +173,9 @@ def render(text, cfg, flags):
 
     if "{{editions" in text:
         items = load_editions()
-        year, month, _ = (int(x) for x in items[-1]["date"].split("-"))
         text = (text.replace("{{editions}}", editions_html(items))
                 .replace("{{editions:count}}", str(len(items)))
-                .replace("{{editions:since}}", f"{MONTHS[month - 1]} {year}"))
+                .replace("{{editions:since}}", nice_date(items[-1]["date"]).split(" ", 1)[1]))
 
     def cond(m):
         body = m.group(2)
@@ -170,23 +253,35 @@ def main():
     header = (SRC / "partials/header.html").read_text()
     footer = (SRC / "partials/footer.html").read_text()
     urls = []
+    sources = []
     for page in sorted((SRC / "pages").glob("*.html")):
         meta, body = parse(page.read_text())
         if meta.get("requires") and not flags.get(meta["requires"], False):
             print("skipped", page.name, "(" + meta["requires"] + " is off)")
             continue
+        sources.append((meta, body))
+    editions = load_editions()  # newest first
+    for i, e in enumerate(editions):
+        newer = editions[i - 1] if i > 0 else None
+        older = editions[i + 1] if i + 1 < len(editions) else None
+        sources.append(edition_page(e, newer, older))
+    for meta, body in sources:
         path = meta.get("path", "/")
         nav = meta.get("nav", "")
         h = header
         if nav:
             h = h.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"')
         title = meta.get("title", "Off the Binder")
-        full_title = title if title.startswith("Off the Binder") else f"{title} · Off the Binder"
+        full_title = meta.get("full_title") or (
+            title if title.startswith("Off the Binder") else f"{title} · Off the Binder")
         html = (
-            head.replace("{{title}}", full_title)
+            head.replace("{{title}}", escape(full_title, quote=False) if meta.get("full_title") else full_title)
             .replace("{{description}}", meta.get("description", ""))
             .replace("{{url}}", SITE_URL + path)
             .replace("{{robots}}", meta.get("robots", "index, follow"))
+            .replace("{{og_type}}", meta.get("og_type", "website"))
+            .replace("{{og_image}}", meta.get("og_image", SITE_URL + "/assets/img/og-default.jpg"))
+            .replace("{{head_extra}}", meta.get("head_extra", ""))
             + h + "\n<main id=\"main\">\n" + body + "\n</main>\n" + footer
         )
         page_flags = dict(flags)

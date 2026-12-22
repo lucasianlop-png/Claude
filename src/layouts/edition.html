@@ -1,0 +1,52 @@
+<article class="edition">
+  <header class="page-head edition-head">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/newsletter/#editions">The newsletter</a> · <time datetime="{{e:date}}">{{e:date_short}}</time><span class="edition-mins"> · {{e:minutes}} min read</span></p>
+      <h1>{{e:title_html}}</h1>
+      <p class="lede">{{e:summary}}</p>
+      <p class="edition-by">By Lucas · Bartender in Australia</p>
+    </div>
+  </header>
+  <div class="wrap edition-grid">
+    <div class="edition-body">
+      <p class="edition-note" data-hero-cta>This went out by email first. Not on the list? <a class="text-link" href="#subscribe" data-track="edition-top-join">Subscribe</a> and get the free Recipe system audit checklist.</p>
+{{e:body}}
+    </div>
+    <!-- Desktop only: the sign-up follows the reader down the page. Phones get the fixed button instead. -->
+    <aside class="edition-rail">
+      <div class="rail-card">
+        <p class="eyebrow">Free · Every week</p>
+        <p class="rail-title">Get the next one by <em>email</em></p>
+        <p>One story from behind the bar and one practical idea, plus the free Recipe system audit checklist.</p>
+        <a class="btn btn-primary" href="#subscribe" data-track="rail-join">Get the free checklist</a>
+      </div>
+    </aside>
+  </div>
+</article>
+
+<nav class="edition-nav" aria-label="More editions">
+  <div class="wrap">
+    <div class="edition-nav-grid">
+      {{e:nav}}
+    </div>
+    <p class="edition-nav-all"><a class="text-link" href="/newsletter/#editions">All editions</a></p>
+  </div>
+</nav>
+
+<!-- The page's one action: join the list. The build service is the quiet second option. -->
+<section class="section on-green cta-final edition-cta" id="join">
+  <div class="wrap cta-final-grid">
+    <div>
+      <p class="eyebrow">The newsletter · Free · Every week</p>
+      <h2 class="cta-final-title">Get the next one<br>by <em>email</em></h2>
+      <p class="lede">One story from behind the bar and one practical idea, plus the free Recipe system audit checklist.</p>
+    </div>
+    <div id="subscribe">
+      {{> subscribe}}
+      <p class="cta-final-alt edition-cta-venues"><b>Rather hand it over?</b> I'll build your bar's recipe system for you. <a class="text-link on-dark" href="/venues/" data-track="edition-venues">Have it built for you</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Phone only: one tap to the page goal once the top link is gone -->
+<div class="sticky-cta" data-sticky><a class="btn btn-primary" href="#subscribe" data-track="sticky-join">Get the free checklist</a></div>
