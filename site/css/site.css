@@ -913,3 +913,34 @@ body { overflow-x: clip; }
 @media (hover: none) and (pointer: coarse) {
   html, body { overscroll-behavior: none; }
 }
+
+/* Newsletter, past editions (22-dic): a plain index. The date sits in a mono column like the quantity
+   column on a spec card; rows follow the "What you get" list on For Venues (serif title, bronze rule). */
+#editions { scroll-margin-top: 90px; }
+.editions-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.editions-grid .section-head { margin-bottom: 0; }
+.editions-grid .lede { margin-bottom: 0; }
+@media (min-width: 861px) {
+  /* the heading keeps the list company when the earlier editions are open */
+  .editions-grid .section-head { position: sticky; top: calc(var(--header-h) + 28px); padding-top: 21px; } /* eyebrow sits on the first row's baseline */
+}
+.editions { list-style: none; margin: 0; padding: 0; }
+.editions li { display: grid; grid-template-columns: 11ch minmax(0, 1fr); column-gap: 24px; align-items: baseline; padding: 16px 0 18px; border-top: 1px solid var(--bronce); }
+.editions time { font-family: var(--font-spec); font-size: 13px; line-height: 1.5; color: var(--bronce-texto); white-space: nowrap; }
+.editions h3 { font-size: clamp(24px, 2.2vw, 28px); line-height: 1.1; margin: 0 0 6px; }
+.editions h3 a { color: inherit; text-decoration-color: var(--bronce); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.editions h3 a:hover { color: var(--cereza); }
+.editions p { margin: 0; color: var(--humo); }
+.editions-more { border-top: 1px solid var(--bronce); border-bottom: 1px solid var(--bronce); }
+.editions-more summary { cursor: pointer; list-style: none; position: relative; padding: 16px 36px 16px 0; font-weight: 700; color: var(--verde-botella); }
+.editions-more summary::-webkit-details-marker { display: none; }
+.editions-more summary::after { content: "+"; position: absolute; right: 4px; top: 9px; font-size: 26px; font-weight: 400; color: var(--bronce-texto); transition: transform .2s ease; }
+.editions-more summary:hover { color: var(--cereza); }
+.editions-more[open] summary::after { transform: rotate(45deg); }
+.editions-more[open] { border-bottom: 0; }
+.editions-more[open] .editions li:last-child { border-bottom: 1px solid var(--bronce); }
+@media (max-width: 860px) { .editions-grid { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 560px) {
+  .editions li { grid-template-columns: 1fr; row-gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .editions-more summary::after { transition: none; } }

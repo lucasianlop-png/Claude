@@ -1,0 +1,82 @@
+{
+  "_help": "Past newsletter editions listed on /newsletter/. The build sorts them newest first and shows the latest three; the rest sit under 'earlier editions'. date = send date in Sydney time (YYYY-MM-DD). title and summary = the post's title and subtitle in beehiiv, word for word. url stays empty while a post is email-only; once the post has a public web page, put its address here and the title becomes a link. After editing, run: python3 tools/build.py",
+  "editions": [
+    {
+      "date": "2026-12-22",
+      "title": "One prep, three names: fixing naming chaos",
+      "summary": "How to name your preps so nobody has to ask, without losing the nicknames.",
+      "slug": "one-prep-three-names-fixing-naming-chaos",
+      "url": ""
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Spec card: Manhattan",
+      "summary": "The famous origin story doesn't hold up. The drink does.",
+      "slug": "spec-card-manhattan",
+      "url": ""
+    },
+    {
+      "date": "2026-12-15",
+      "title": "How I used AI to digitise a messy recipe binder without letting it invent recipes",
+      "summary": "One rule, four steps, and two ways to get your binder sorted.",
+      "slug": "how-i-used-ai-to-digitise-a-messy-recipe-binder-without-letting-it-invent-recipes",
+      "url": ""
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Spec card: Whiskey Sour",
+      "summary": "Learn this one and you can read every sour on the list.",
+      "slug": "spec-card-whiskey-sour",
+      "url": ""
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Batching for the silly season without losing consistency",
+      "summary": "Five rules to keep a batched drink the same from first pour to New Year's Eve.",
+      "slug": "batching-for-the-silly-season-without-losing-consistency",
+      "url": ""
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Spec card: Daiquiri",
+      "summary": "Three ingredients. Four answers if you ask three bartenders.",
+      "slug": "spec-card-daiquiri",
+      "url": ""
+    },
+    {
+      "date": "2026-12-01",
+      "title": "The prep nobody uses",
+      "summary": "A ten-minute audit with a pen and two columns.",
+      "slug": "the-prep-nobody-uses",
+      "url": ""
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Spec card: Tom Collins",
+      "summary": "Four ingredients, and still the spec everyone pours differently.",
+      "slug": "spec-card-tom-collins",
+      "url": ""
+    },
+    {
+      "date": "2026-11-24",
+      "title": "Yield isn't the sum of your ingredients",
+      "summary": "Why your syrup costs more than you think, and a five-minute fix.",
+      "slug": "yield-isn-t-the-sum-of-your-ingredients",
+      "url": ""
+    },
+    {
+      "date": "2026-11-17",
+      "title": "Production vs service: the two recipe books every bar needs",
+      "summary": "One gets read at 3pm with time to spare. The other at 11pm with a queue.",
+      "slug": "production-vs-service-the-two-recipe-books-every-bar-needs",
+      "url": ""
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Where do your bar's recipes actually live?",
+      "summary": "A story from behind the bar, and a five-minute check for your next shift.",
+      "slug": "where-do-your-bar-s-recipes-actually-live",
+      "url": ""
+    }
+  ]
+}

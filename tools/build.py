@@ -21,10 +21,13 @@ Template features (pages and partials):
   {{#if flag}}A{{else}}B{{/if}}   flags: waitlist, on_sale, any config key that is non-empty,
                              or a name listed in the page's own "flags:" meta line
   "requires: FLAG" meta line  the page is only built while that flag is on
+  {{editions}}               the list of past newsletter editions from src/editions.json
+  {{editions:count}}         how many there are; {{editions:since}} month and year of the first one
 """
 import json
 import pathlib
 import re
+from html import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -45,10 +48,51 @@ def load_config():
     return cfg, flags
 
 
+MONTHS = ["January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"]
+EDITIONS_SHOWN = 3  # the rest sit under "earlier editions", so the section fits one phone screen
+
+
+def load_editions():
+    items = json.loads((SRC / "editions.json").read_text())["editions"]
+    return sorted(items, key=lambda e: e["date"], reverse=True)
+
+
+def edition_item(e):
+    year, month, day = (int(x) for x in e["date"].split("-"))
+    title = escape(e["title"], quote=False)
+    if e.get("url", "").strip():  # only posts with a public page get a link
+        title = f'<a href="{escape(e["url"].strip())}">{title}</a>'
+    return (f'      <li>\n'
+            f'        <time datetime="{e["date"]}">{day} {MONTHS[month - 1][:3]} {year}</time>\n'
+            f'        <div><h3>{title}</h3><p>{escape(e["summary"], quote=False)}</p></div>\n'
+            f'      </li>')
+
+
+def editions_html(items):
+    """Real HTML in the page (not filled in by a script), so search engines read every title."""
+    shown, earlier = items[:EDITIONS_SHOWN], items[EDITIONS_SHOWN:]
+    out = ['<ul class="editions">', *map(edition_item, shown), '    </ul>']
+    if earlier:
+        label = "1 earlier edition" if len(earlier) == 1 else f"{len(earlier)} earlier editions"
+        out += ['    <details class="editions-more">',
+                f'      <summary>{label}</summary>',
+                '      <ul class="editions">', *map(edition_item, earlier), '      </ul>',
+                '    </details>']
+    return "\n".join(out)
+
+
 def render(text, cfg, flags):
     text = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}",
                   lambda m: render((SRC / "partials" / f"{m.group(1)}.html").read_text().strip("\n"), cfg, flags),
                   text)
+
+    if "{{editions" in text:
+        items = load_editions()
+        year, month, _ = (int(x) for x in items[-1]["date"].split("-"))
+        text = (text.replace("{{editions}}", editions_html(items))
+                .replace("{{editions:count}}", str(len(items)))
+                .replace("{{editions:since}}", f"{MONTHS[month - 1]} {year}"))
 
     def cond(m):
         body = m.group(2)
