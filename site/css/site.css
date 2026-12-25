@@ -816,9 +816,6 @@ body { overflow-x: clip; }
 .tpl-card h3 { font-size: 22px; text-wrap: nowrap; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cv-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cv-grid { padding-bottom: 10px; }
-.tpl-card-soon .cv { background: var(--papel-crema); }
-.tpl-card-soon .cv::after { border-color: rgba(31, 61, 49, .2); }
-.tpl-card-soon .cv-ill { width: 70%; border-radius: 0; }
 @media (max-width: 560px) { .tpl-card h3 { font-size: 26px; } }
 .cv-deco .cv-title { font-size: 17px; }
 /* Templates on phones: each group swipes sideways, the next card peeks in */
@@ -914,29 +911,31 @@ body { overflow-x: clip; }
   html, body { overscroll-behavior: none; }
 }
 
-/* Newsletter, past editions (22-dic): a plain index. The date sits in a mono column like the quantity
-   column on a spec card; rows follow the "What you get" list on For Venues (serif title, bronze rule). */
+/* Newsletter, earlier editions without a picture card: a plain index. The date sits in a mono column like the
+   quantity column on a spec card; rows follow the "What you get" list on For Venues (serif title, bronze rule). */
 #editions { scroll-margin-top: 90px; }
-.editions-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-.editions-grid .section-head { margin-bottom: 0; }
-.editions-grid .lede { margin-bottom: 0; }
-@media (min-width: 861px) {
-  /* the heading keeps the list company when the earlier editions are open */
-  .editions-grid .section-head { position: sticky; top: calc(var(--header-h) + 28px); padding-top: 21px; } /* eyebrow sits on the first row's baseline */
-}
 .editions { list-style: none; margin: 0; padding: 0; }
-.editions li { display: grid; grid-template-columns: 11ch minmax(0, 1fr); column-gap: 24px; align-items: baseline; padding: 16px 0 18px; border-top: 1px solid var(--bronce); }
-.editions time { font-family: var(--font-spec); font-size: 13px; line-height: 1.5; color: var(--bronce-texto); white-space: nowrap; }
+.editions li { position: relative; display: grid; grid-template-columns: 136px 11ch minmax(0, 1fr); column-gap: 24px; align-items: start; padding: 16px 0 18px; border-top: 1px solid var(--bronce); }
+.ed-thumb { aspect-ratio: 16 / 9; overflow: hidden; background: var(--papel-crema); border: 1px solid var(--lino); }
+.ed-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.editions li:hover .ed-thumb img { transform: scale(1.06); }
+.editions time { font-family: var(--font-spec); font-size: 13px; line-height: 1.5; color: var(--bronce-texto); white-space: nowrap; padding-top: 5px; }
 .editions h3 { font-size: clamp(24px, 2.2vw, 28px); line-height: 1.1; margin: 0 0 6px; }
 /* The whole row opens the edition: a bigger target for thumbs. The arrow says "this opens", so the title needs no underline. */
-.editions li { position: relative; }
 .editions h3 a { color: inherit; text-decoration: none; }
 .editions h3 a::before { content: ""; position: absolute; inset: 0; }
 .editions h3 a::after { content: "\00a0\2192"; font-family: var(--font-text); font-size: .62em; color: var(--bronce-texto); transition: margin-left .18s ease; }
 .editions li:hover h3 a, .editions h3 a:focus-visible { color: var(--cereza); }
 .editions li:hover h3 a::after { margin-left: 4px; }
-@media (prefers-reduced-motion: reduce) { .editions h3 a::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .editions h3 a::after, .ed-thumb img { transition: none; } .editions li:hover .ed-thumb img { transform: none; } }
 .editions p { margin: 0; color: var(--humo); }
+@media (max-width: 640px) {
+  .editions li { grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; padding: 14px 0 16px; }
+  .ed-thumb { grid-row: 1 / span 2; }
+  .editions time { padding-top: 0; }
+  .editions h3 { font-size: 22px; margin: 2px 0 0; }
+  .editions p { display: none; } /* brief on phones: picture, date and title */
+}
 .editions-more { border-top: 1px solid var(--bronce); border-bottom: 1px solid var(--bronce); }
 .editions-more summary { cursor: pointer; list-style: none; position: relative; padding: 16px 36px 16px 0; font-weight: 700; color: var(--verde-botella); }
 .editions-more summary::-webkit-details-marker { display: none; }
@@ -945,10 +944,6 @@ body { overflow-x: clip; }
 .editions-more[open] summary::after { transform: rotate(45deg); }
 .editions-more[open] { border-bottom: 0; }
 .editions-more[open] .editions li:last-child { border-bottom: 1px solid var(--bronce); }
-@media (max-width: 860px) { .editions-grid { grid-template-columns: 1fr; gap: 24px; } }
-@media (max-width: 560px) {
-  .editions li { grid-template-columns: 1fr; row-gap: 2px; }
-}
 @media (prefers-reduced-motion: reduce) { .editions-more summary::after { transition: none; } }
 
 /* Newsletter editions as pages (22-dic). One reading column; on desktop a quiet sign-up card follows the reader.
@@ -1017,4 +1012,108 @@ body { overflow-x: clip; }
   .edition-mins { display: none; } /* keeps the date line on one row on phones */
   .try { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
   .try .fig { width: 44px; height: 44px; }
+}
+
+/* Templates: a row with more cards than fit (25-dic). Four show on a desktop at the same width as the rows
+   below, the fifth peeks in past the right edge of the column and the row scrolls sideways; arrows sit in the
+   group heading. Phones keep the swipe row they already had. */
+.tpl-head:has(.row-nav) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: end; }
+.tpl-head:has(.row-nav) > :not(.row-nav) { grid-column: 1; }
+.row-nav { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px; }
+.row-nav[hidden] { display: none; }
+.row-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--verde-botella); background: transparent; color: var(--verde-botella); font: 400 18px/1 var(--font-text); cursor: pointer; display: grid; place-items: center; transition: background-color .18s ease, color .18s ease, opacity .18s ease; }
+.row-btn:hover:not(:disabled) { background: var(--verde-botella); color: var(--papel-crema); }
+.row-btn:disabled { opacity: .3; cursor: default; }
+@media (min-width: 861px) {
+  /* narrower screens: the row stays inside the column, cards a touch narrower so the next one shows */
+  .tpl-row { --tpl-gap: clamp(16px, 2vw, 22px); --tpl-fade: 56px; display: flex; gap: var(--tpl-gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 6px 0 34px; margin: -6px 0 -34px; /* room for the card shadows */ }
+  .tpl-row::-webkit-scrollbar { display: none; }
+  .tpl-row > * { flex: 0 0 calc((100% - 2 * var(--tpl-gap)) / 2.45); scroll-snap-align: start; height: auto; }
+  /* the cut card fades out on the side that has more */
+  .tpl-row.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--tpl-fade)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - var(--tpl-fade)), transparent); }
+  .tpl-row.more-left { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - var(--tpl-fade)), transparent); mask-image: linear-gradient(to left, #000 calc(100% - var(--tpl-fade)), transparent); }
+  .tpl-row.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--tpl-fade), #000 calc(100% - var(--tpl-fade)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--tpl-fade), #000 calc(100% - var(--tpl-fade)), transparent); }
+}
+@media (min-width: 1081px) {
+  .tpl-row > * { flex-basis: calc((100% - 4 * var(--tpl-gap)) / 4.3); }
+  .tpl-row .tpl-desc { -webkit-line-clamp: 3; } /* a narrower card: let the sentence finish */
+  .tpl-row .tpl-card h3 { font-size: 20px; } /* and the longest title fit on its line */
+}
+@media (min-width: 1264px) {
+  /* room at the side: cards match the rows below exactly, and the row runs past the column's right edge.
+     The padding puts the last card back on the column when the row is scrolled to its end. */
+  .tpl-row { --bleed: min(50vw - 50%, 150px); margin-right: calc(var(--bleed) * -1); padding-right: var(--bleed); }
+  .tpl-row > * { flex-basis: calc((100% - 3 * var(--tpl-gap)) / 4); }
+  .tpl-row .tpl-desc { -webkit-line-clamp: 2; }
+  .tpl-row .tpl-card h3 { font-size: 22px; }
+  /* cards rest on the column's left edge here, so nothing is cut on that side */
+  .tpl-row.more-left { -webkit-mask-image: none; mask-image: none; }
+  .tpl-row.more-left.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--tpl-fade)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - var(--tpl-fade)), transparent); }
+}
+@media (max-width: 860px) { .row-nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .row-btn { transition: none; } }
+
+/* Newsletter index (25-dic): the latest edition large with its picture, the ones before as picture cards.
+   Same card as Templates (picture on top, small label, serif title, one line of text). The whole card opens the edition. */
+/* heading on the left, the line about the archive over the lead card's text column */
+.ed-head { display: grid; grid-template-columns: 58% minmax(0, 1fr); align-items: end; max-width: none; margin-bottom: clamp(24px, 3vw, 36px); }
+.ed-head h2 { margin-bottom: 0; }
+.ed-head .eyebrow { margin-bottom: 10px; }
+.ed-head .lede { margin: 0 0 7px; padding-left: clamp(24px, 3.4vw, 48px); font-size: 18px; max-width: none; }
+.ed-card { position: relative; display: flex; flex-direction: column; background: var(--superficie); border: 1px solid var(--lino); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.ed-pic { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--papel-crema); border-bottom: 1px solid var(--lino); }
+.ed-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.ed-card:hover .ed-pic img { transform: scale(1.045); }
+.ed-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.ed-meta { font-family: var(--font-spec); font-size: 12.5px; line-height: 1.4; color: var(--bronce-texto); margin: 0 0 8px; }
+.ed-card h3 { font-size: clamp(22px, 1.9vw, 25px); line-height: 1.12; margin: 0 0 8px; text-wrap: balance; }
+.ed-card h3 a { color: inherit; text-decoration: none; transition: color .18s ease; }
+.ed-card h3 a::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+.ed-card:hover h3 a { color: var(--cereza); }
+.ed-sum { font-size: 15px; line-height: 1.5; color: var(--humo); margin: 0; }
+.ed-go { margin: auto 0 0; padding-top: 14px; font-weight: 700; font-size: 14px; color: var(--verde-botella); }
+.ed-go span { display: inline-block; transition: transform .2s ease; }
+.ed-card:hover .ed-go span { transform: translateX(5px); }
+.ed-flag { position: absolute; left: 14px; top: 14px; background: var(--verde-botella); color: var(--papel-crema); font: 700 11px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; padding: 8px 11px 7px; border-radius: 999px; }
+@supports selector(:has(a)) {
+  .ed-card:has(a:focus-visible) { outline: 2px solid var(--cereza); outline-offset: 3px; }
+  .ed-card h3 a:focus-visible { outline: none; }
+}
+/* latest edition: picture and text side by side */
+.ed-lead { flex-direction: row; margin-bottom: clamp(16px, 2vw, 24px); }
+.ed-lead .ed-pic { flex: 0 0 58%; border-bottom: 0; border-right: 1px solid var(--lino); }
+.ed-lead .ed-body { justify-content: center; padding: clamp(24px, 3.4vw, 48px); }
+.ed-lead .ed-meta { font-size: 13px; margin-bottom: 12px; }
+.ed-lead h3 { font-size: clamp(30px, 3.1vw, 42px); line-height: 1.05; margin-bottom: 12px; }
+.ed-lead .ed-sum { font-size: clamp(16px, 1.3vw, 18px); }
+.ed-lead .ed-go { margin-top: 0; padding-top: 20px; font-size: 15px; }
+.ed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.editions-section .editions-more { margin-top: clamp(20px, 3vw, 32px); }
+@media (max-width: 860px) {
+  .ed-head { display: block; }
+  .ed-head h2 { margin-bottom: 10px; }
+  .ed-head .lede { padding-left: 0; margin-bottom: 0; }
+  .ed-lead { margin-bottom: 14px; }
+  .ed-lead .ed-pic { flex-basis: 50%; }
+  .ed-lead .ed-body { padding: 22px 24px; }
+  .ed-lead h3 { font-size: 28px; }
+  .ed-lead .ed-go { padding-top: 14px; }
+  /* the ones before swipe sideways, the next card peeks in */
+  .ed-grid.swipe-m { display: flex; }
+  .ed-grid.swipe-m > * { flex: 0 0 76%; scroll-snap-align: start; }
+}
+@media (max-width: 640px) {
+  .ed-lead { flex-direction: column; }
+  .ed-lead .ed-pic { flex: none; border-right: 0; border-bottom: 1px solid var(--lino); }
+  .ed-lead .ed-body { padding: 18px 20px 20px; }
+}
+@media (min-width: 561px) and (max-width: 860px) { .ed-grid.swipe-m > * { flex-basis: 46%; } }
+@media (prefers-reduced-motion: reduce) {
+  .ed-pic img, .ed-card h3 a, .ed-go span { transition: none; }
+  .ed-card:hover .ed-pic img, .ed-card:hover .ed-go span { transform: none; }
+}
+/* the narrowest phones: a wider swipe card, so the date line, the title and the button each keep one line */
+@media (max-width: 360px) {
+  .ed-grid.swipe-m > *, .tpl-grid.swipe-m > * { flex-basis: 84%; }
+  .ed-meta { font-size: 12px; }
 }

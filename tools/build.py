@@ -57,7 +57,7 @@ def load_config():
 
 MONTHS = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November", "December"]
-EDITIONS_SHOWN = 3  # the rest sit under "earlier editions", so the section fits one phone screen
+EDITIONS_CARDS = 6  # picture cards after the latest edition; older ones sit in a plain list under "earlier editions"
 WORDS_PER_MINUTE = 200
 
 
@@ -81,24 +81,56 @@ def load_editions():
 
 
 def edition_item(e):
+    img = f'/assets/img/editions/{e["image"]}-800.webp'
     return (f'      <li>\n'
+            f'        <div class="ed-thumb"><img src="{img}" width="1600" height="893" alt="" loading="lazy" decoding="async"></div>\n'
             f'        <time datetime="{e["date"]}">{nice_date(e["date"], short=True)}</time>\n'
             f'        <div><h3><a href="{e["url"]}">{escape(e["title"], quote=False)}</a></h3>'
             f'<p>{escape(e["summary"], quote=False)}</p></div>\n'
             f'      </li>')
 
 
+def edition_card(e, lead=False, delay=""):
+    """A picture card for the index. The picture is decorative here (the title is the link), so its alt is empty."""
+    img = f'/assets/img/editions/{e["image"]}'
+    if lead:
+        srcset = f'{img}-800.webp 800w, {img}-1200.webp 1200w, {img}-1600.webp 1600w'
+        sizes = "(max-width: 860px) 100vw, 660px"
+    else:
+        srcset = f'{img}-800.webp 800w, {img}-1200.webp 1200w'
+        sizes = "(max-width: 560px) 76vw, (max-width: 860px) 46vw, 370px"
+    cls = "ed-card ed-lead reveal" if lead else f"ed-card reveal{delay}"
+    flag = '<span class="ed-flag">Latest</span>' if lead else ""
+    go = f'\n        <p class="ed-go" aria-hidden="true">{"Read the edition" if lead else "Read"} <span>&rarr;</span></p>'
+    return (f'    <article class="{cls}">\n'
+            f'      <div class="ed-pic"><img src="{img}-800.webp" srcset="{srcset}" sizes="{sizes}" '
+            f'width="1600" height="893" alt="" loading="lazy" decoding="async">{flag}</div>\n'
+            f'      <div class="ed-body">\n'
+            f'        <p class="ed-meta"><time datetime="{e["date"]}">{nice_date(e["date"], short=True)}</time>'
+            f' · {e["minutes"]} min read</p>\n'
+            f'        <h3><a href="{e["url"]}">{escape(e["title"], quote=False)}</a></h3>\n'
+            f'        <p class="ed-sum">{escape(e["summary"], quote=False)}</p>{go}\n'
+            f'      </div>\n'
+            f'    </article>')
+
+
 def editions_html(items):
-    """Real HTML in the page (not filled in by a script), so search engines read every title."""
-    shown, earlier = items[:EDITIONS_SHOWN], items[EDITIONS_SHOWN:]
-    out = ['<ul class="editions">', *map(edition_item, shown), '    </ul>']
+    """Real HTML in the page (not filled in by a script), so search engines read every title.
+    Newest first: one large card, up to EDITIONS_CARDS picture cards, and anything older as a plain list."""
+    lead, cards, earlier = items[0], items[1:1 + EDITIONS_CARDS], items[1 + EDITIONS_CARDS:]
+    delays = ["", " d1", " d2"]
+    out = [edition_card(lead, lead=True)]
+    if cards:
+        out += ['    <div class="ed-grid swipe-m" data-swipe>',
+                *(edition_card(e, delay=delays[i % 3]) for i, e in enumerate(cards)),
+                '    </div>']
     if earlier:
         label = "1 earlier edition" if len(earlier) == 1 else f"{len(earlier)} earlier editions"
         out += ['    <details class="editions-more">',
                 f'      <summary>{label}</summary>',
                 '      <ul class="editions">', *map(edition_item, earlier), '      </ul>',
                 '    </details>']
-    return "\n".join(out)
+    return "\n".join(out).lstrip()
 
 
 def edition_figure(e):

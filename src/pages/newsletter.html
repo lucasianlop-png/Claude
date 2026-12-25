@@ -21,6 +21,19 @@ flags: single_form
   </div>
 </section>
 
+<section class="section-tight editions-section" id="editions">
+  <div class="wrap">
+    <div class="section-head ed-head">
+      <div>
+        <p class="eyebrow">Past editions</p>
+        <h2>Every edition so <em>far</em></h2>
+      </div>
+      <p class="lede">{{editions:count}} since {{editions:since}}. Read them here, or <a class="text-link" href="#subscribe">get the next one</a> in your inbox.</p>
+    </div>
+    {{editions}}
+  </div>
+</section>
+
 <section class="section-tight">
   <div class="wrap">
     <div class="section-head">
@@ -43,19 +56,6 @@ flags: single_form
         <h3>Better tools</h3>
         <p>Where AI and good design save you time, with honest notes on what's worth it.</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<section class="section-tight editions-section" id="editions">
-  <div class="wrap editions-grid">
-    <div class="section-head">
-      <p class="eyebrow">Past editions</p>
-      <h2>Every edition so <em>far</em></h2>
-      <p class="lede">{{editions:count}} since {{editions:since}}. Read them here, or <a class="text-link" href="#subscribe">get the next one</a> in your inbox.</p>
-    </div>
-    <div class="editions-list reveal">
-    {{editions}}
     </div>
   </div>
 </section>

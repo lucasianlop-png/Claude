@@ -185,6 +185,40 @@
     });
   });
 
+  // Rows with more cards than fit (desktop): arrows in the group heading, and a fade on the side that has more
+  document.querySelectorAll('[data-row]').forEach(function (row) {
+    var rowHead = row.parentNode.querySelector('.tpl-head');
+    if (!rowHead) return;
+    var rowNav = document.createElement('div');
+    rowNav.className = 'row-nav';
+    var rowButton = function (dir, label) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'row-btn'; b.setAttribute('aria-label', label);
+      b.textContent = dir < 0 ? '\u2190' : '\u2192';
+      b.addEventListener('click', function () {
+        var card = row.children[0], cs = getComputedStyle(row);
+        var step = card ? card.offsetWidth + (parseFloat(cs.columnGap) || 0) : row.clientWidth;
+        var fit = Math.max(1, Math.floor((row.clientWidth - (parseFloat(cs.paddingRight) || 0)) / step));
+        row.scrollBy({ left: dir * step * fit, behavior: reduce ? 'auto' : 'smooth' });
+      });
+      rowNav.appendChild(b);
+      return b;
+    };
+    var rowPrev = rowButton(-1, 'Show the previous templates');
+    var rowNext = rowButton(1, 'Show more templates');
+    rowHead.appendChild(rowNav);
+    var paintRow = function () {
+      var max = row.scrollWidth - row.clientWidth;
+      rowNav.hidden = isMobile() || max < 8;
+      rowPrev.disabled = row.scrollLeft < 8;
+      rowNext.disabled = row.scrollLeft > max - 8;
+      row.classList.toggle('more-left', !isMobile() && row.scrollLeft >= 8);
+      row.classList.toggle('more-right', !isMobile() && row.scrollLeft <= max - 8 && max >= 8);
+    };
+    row.addEventListener('scroll', paintRow, { passive: true });
+    onReady(paintRow);
+  });
+
   // Stacking cards (mobile): same height for every card so each one covers the last
   document.querySelectorAll('[data-stack]').forEach(function (stack) {
     var items = [].slice.call(stack.children);
